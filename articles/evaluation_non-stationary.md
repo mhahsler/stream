@@ -182,8 +182,8 @@ scores <- sapply(evaluation, function(x) x[, "cRand"])
 
 matplot(position, scores, type = "l", lwd = 1,
   xlab = "Points processed", ylab = "Adjusted Rand index")
-legend("bottomleft", legend = names(algorithms),
-  col = seq_along(algorithms), lty = seq_along(algorithms), cex = 0.8)
+legend("bottomright", legend = names(algorithms),
+  col = seq_along(algorithms), lty = seq_along(algorithms), cex = 0.7)
 ```
 
 ![](evaluation_non-stationary_files/figure-html/score-trajectories-1.png)
@@ -204,13 +204,18 @@ their mean.
 
 ``` r
 
-boxplot(scores, las = 2, cex.axis = 0.8, ylab = "Adjusted Rand index")
+# make the left margin wide enough for the model names
+old_par <- par(mar = c(4, 1, 1, 1) + 0.1)
+left <- max(strwidth(colnames(scores), units = "inches", cex = 0.8)) / par("csi")
+par(mar = c(4, left + 1, 1, 1) + 0.1)
+boxplot(scores, las = 2, cex.axis = 0.8, xlab = "Adjusted Rand index", horizontal = TRUE)
 ```
 
 ![](evaluation_non-stationary_files/figure-html/score-distributions-1.png)
 
 ``` r
 
+par(old_par)
 colMeans(scores)
 #> Sample + k-means Window + k-means         D-Stream         DBSTREAM 
 #>        0.6710570        0.6578957        0.6540483        0.7722555
@@ -257,7 +262,7 @@ colnames(lambda_scores) <- paste("lambda =", lambdas)
 matplot(position, lambda_scores, type = "l", lwd = 1,
   xlab = "Points processed", ylab = "Adjusted Rand index")
 legend("bottomleft", legend = colnames(lambda_scores),
-  col = seq_along(lambdas), lty = seq_along(lambdas), cex = 0.8)
+  col = seq_along(lambdas), lty = seq_along(lambdas), cex = 0.7)
 ```
 
 ![](evaluation_non-stationary_files/figure-html/lambda-1.png)

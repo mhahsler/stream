@@ -33,7 +33,7 @@
 
     <a class="navbar-brand me-2" href="index.html">stream</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,14 +44,7 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="articles/stream.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/DBSTREAM.html">Clustering data streams with DBSTREAM</a></li>
-    <li><a class="dropdown-item" href="articles/DSD_MG.html">DSD_MG: A flexible Framework to Construct Non-Stationary Data Stream for Evaluation</a></li>
-    <li><a class="dropdown-item" href="articles/evaluation_non-stationary.html">Cluster Evaluation for Non-stationary Data Streams</a></li>
-  </ul>
-</li>
+<li class="nav-item"><a class="nav-link" href="articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -122,7 +115,7 @@
 <p><strong>Stable CRAN version:</strong> Install from within R with</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"stream"</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Current development version:</strong> Install from <a href="https://mhahsler.r-universe.dev/stream" class="external-link">r-universe.</a></p>
+<p><strong>Current development version:</strong> Install from <a href="https://mhahsler.r-universe.dev/stream" class="external-link">r-universe</a> with</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"stream"</span>,</span>
 <span>    repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://mhahsler.r-universe.dev"</span>,</span>
@@ -133,90 +126,90 @@
 </h2>
 <p>Load the package and a random data stream with 3 Gaussian clusters and 10% noise and scale the data to z-scores.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/mhahsler/stream" class="external-link">"stream"</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://michael.hahsler.net/stream/">"stream"</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2000</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">stream</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/DSD_Gaussians.html">DSD_Gaussians</a></span><span class="op">(</span>k <span class="op">=</span> <span class="fl">3</span>, d <span class="op">=</span> <span class="fl">2</span>, noise <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op"><a href="reference/pipe.html">%&gt;%</a></span></span>
 <span>    <span class="fu"><a href="reference/DSF_Scale.html">DSF_Scale</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/get_points.html">get_points</a></span><span class="op">(</span><span class="va">stream</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb5"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="do">##       X1     X2 .class</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="do">## 1 -0.267 -0.802      2</span></span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="do">## 2  0.531  1.078     NA</span></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="do">## 3 -0.706  1.427      3</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="do">## 4 -0.781  1.355      3</span></span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="do">## 5  1.170 -0.712      1</span></span></code></pre></div>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/plot.DSD.html">plot</a></span><span class="op">(</span><span class="va">stream</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="reference/get_points.html">get_points</a></span><span class="op">(</span><span class="va">stream</span>, n <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co">#&gt;       X1     X2 .class</span></span>
+<span><span class="co">#&gt; 1 -0.267 -0.802      2</span></span>
+<span><span class="co">#&gt; 2  0.531  1.078     NA</span></span>
+<span><span class="co">#&gt; 3 -0.706  1.427      3</span></span>
+<span><span class="co">#&gt; 4 -0.781  1.355      3</span></span>
+<span><span class="co">#&gt; 5  1.170 -0.712      1</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/plot.DSD.html">plot</a></span><span class="op">(</span><span class="va">stream</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-stream-1.png"><!-- --></p>
 <p>Cluster a stream of 1000 points using D-Stream which estimates point density in grid cells.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dsc</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/DSC_DStream.html">DSC_DStream</a></span><span class="op">(</span>gridsize <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/update.html">update</a></span><span class="op">(</span><span class="va">dsc</span>, <span class="va">stream</span>, <span class="fl">1000</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/plot.DSD.html">plot</a></span><span class="op">(</span><span class="va">dsc</span>, <span class="va">stream</span>, grid <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-Dstream-1.png"><!-- --></p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/evaluate.html">evaluate_static</a></span><span class="op">(</span><span class="va">dsc</span>, <span class="va">stream</span>, n <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb9"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="do">## Evaluation results for micro-clusters.</span></span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="do">## Points were assigned to micro-clusters.</span></span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="do">## </span></span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="do">##             numPoints      numMicroClusters      numMacroClusters </span></span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="do">##              100.0000               65.0000                3.0000 </span></span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="do">##        noisePredicted                   SSQ            silhouette </span></span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="do">##               23.0000                0.1696                0.0786 </span></span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="do">##       average.between        average.within          max.diameter </span></span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="do">##                1.7809                0.5816                3.9368 </span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="do">##        min.separation ave.within.cluster.ss                    g2 </span></span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="do">##                0.0146                0.5217                0.1596 </span></span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="do">##          pearsongamma                  dunn                 dunn2 </span></span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="do">##                0.0637                0.0037                0.0154 </span></span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="do">##               entropy              wb.ratio            numClasses </span></span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="do">##                3.1721                0.3266                4.0000 </span></span>
-<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="do">##           noiseActual        noisePrecision        outlierJaccard </span></span>
-<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="do">##               16.0000                0.6957                0.6957 </span></span>
-<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="do">##             precision                recall                    F1 </span></span>
-<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="do">##                0.6170                0.1618                0.2563 </span></span>
-<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="do">##                purity             Euclidean             Manhattan </span></span>
-<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="do">##                0.9920                0.1633                0.3000 </span></span>
-<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="do">##                  Rand                 cRand                   NMI </span></span>
-<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="do">##                0.7620                0.1688                0.5551 </span></span>
-<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="do">##                    KP                 angle                  diag </span></span>
-<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="do">##                0.2651                0.3000                0.3000 </span></span>
-<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="do">##                    FM               Jaccard                    PS </span></span>
-<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a><span class="do">##                0.3159                0.1470                0.0541 </span></span>
-<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="do">##                    vi </span></span>
-<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a><span class="do">##                2.2264</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/evaluate.html">evaluate_static</a></span><span class="op">(</span><span class="va">dsc</span>, <span class="va">stream</span>, n <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Evaluation results for micro-clusters.</span></span>
+<span><span class="co">#&gt; Points were assigned to micro-clusters.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;             numPoints      numMicroClusters      numMacroClusters </span></span>
+<span><span class="co">#&gt;              100.0000               65.0000                3.0000 </span></span>
+<span><span class="co">#&gt;        noisePredicted                   SSQ            silhouette </span></span>
+<span><span class="co">#&gt;               23.0000                0.1696                0.0786 </span></span>
+<span><span class="co">#&gt;       average.between        average.within          max.diameter </span></span>
+<span><span class="co">#&gt;                1.7809                0.5816                3.9368 </span></span>
+<span><span class="co">#&gt;        min.separation ave.within.cluster.ss                    g2 </span></span>
+<span><span class="co">#&gt;                0.0146                0.5217                0.1596 </span></span>
+<span><span class="co">#&gt;          pearsongamma                  dunn                 dunn2 </span></span>
+<span><span class="co">#&gt;                0.0637                0.0037                0.0154 </span></span>
+<span><span class="co">#&gt;               entropy              wb.ratio            numClasses </span></span>
+<span><span class="co">#&gt;                3.1721                0.3266                4.0000 </span></span>
+<span><span class="co">#&gt;           noiseActual        noisePrecision        outlierJaccard </span></span>
+<span><span class="co">#&gt;               16.0000                0.6957                0.6957 </span></span>
+<span><span class="co">#&gt;             precision                recall                    F1 </span></span>
+<span><span class="co">#&gt;                0.6170                0.1618                0.2563 </span></span>
+<span><span class="co">#&gt;                purity             Euclidean             Manhattan </span></span>
+<span><span class="co">#&gt;                0.9920                0.1633                0.3000 </span></span>
+<span><span class="co">#&gt;                  Rand                 cRand                   NMI </span></span>
+<span><span class="co">#&gt;                0.7620                0.1688                0.5551 </span></span>
+<span><span class="co">#&gt;                    KP                 angle                  diag </span></span>
+<span><span class="co">#&gt;                0.2651                0.3000                0.3000 </span></span>
+<span><span class="co">#&gt;                    FM               Jaccard                    PS </span></span>
+<span><span class="co">#&gt;                0.3159                0.1470                0.0541 </span></span>
+<span><span class="co">#&gt;                    vi </span></span>
+<span><span class="co">#&gt;                2.2264</span></span></code></pre></div>
 <p>Outlier detection using DBSTREAM which uses micro-clusters with a given radius.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dso</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/DSC_DBSTREAM.html">DSOutlier_DBSTREAM</a></span><span class="op">(</span>r <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/update.html">update</a></span><span class="op">(</span><span class="va">dso</span>, <span class="va">stream</span>, <span class="fl">1000</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/plot.DSD.html">plot</a></span><span class="op">(</span><span class="va">dso</span>, <span class="va">stream</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-DSOutlier_DBSTREAM-1.png"><!-- --></p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/evaluate.html">evaluate_static</a></span><span class="op">(</span><span class="va">dso</span>, <span class="va">stream</span>, n <span class="op">=</span> <span class="fl">100</span>, measure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"numPoints"</span>, <span class="st">"noiseActual"</span>, <span class="st">"noisePredicted"</span>,</span>
-<span>    <span class="st">"noisePrecision"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb12"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="do">## Evaluation results for micro-clusters.</span></span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="do">## Points were assigned to micro-clusters.</span></span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="do">## </span></span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="do">##      numPoints    noiseActual noisePredicted noisePrecision </span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="do">##            100              7              7              1</span></span></code></pre></div>
+<span>    <span class="st">"noisePrecision"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Evaluation results for micro-clusters.</span></span>
+<span><span class="co">#&gt; Points were assigned to micro-clusters.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;      numPoints    noiseActual noisePredicted noisePrecision </span></span>
+<span><span class="co">#&gt;            100              7              7              1</span></span></code></pre></div>
 <p>Preparing complete stream process pipelines that can be run using a single <code><a href="reference/update.html">update()</a></code> call.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pipeline</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/DSD_Gaussians.html">DSD_Gaussians</a></span><span class="op">(</span>k <span class="op">=</span> <span class="fl">3</span>, d <span class="op">=</span> <span class="fl">2</span>, noise <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span> <span class="op"><a href="reference/pipe.html">%&gt;%</a></span></span>
 <span>    <span class="fu"><a href="reference/DSF_Scale.html">DSF_Scale</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="reference/pipe.html">%&gt;%</a></span></span>
 <span>    <span class="fu"><a href="reference/stream_pipeline.html">DST_Runner</a></span><span class="op">(</span><span class="fu"><a href="reference/DSC_DStream.html">DSC_DStream</a></span><span class="op">(</span>gridsize <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">pipeline</span></span></code></pre></div>
-<div class="sourceCode" id="cb14"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="do">## DST pipline runner</span></span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="do">## DSD: Gaussian Mixture (d = 2, k = 3)</span></span>
-<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a><span class="do">## + scaled</span></span>
-<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="do">## DST: D-Stream </span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="do">## Class: DST_Runner, DST</span></span></code></pre></div>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/update.html">update</a></span><span class="op">(</span><span class="va">pipeline</span>, n <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span>
-<span><span class="va">pipeline</span><span class="op">$</span><span class="va">dst</span></span></code></pre></div>
-<div class="sourceCode" id="cb16"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a><span class="do">## D-Stream </span></span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a><span class="do">## Class: DSC_DStream, DSC_Micro, DSC_R, DSC </span></span>
-<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="do">## Number of micro-clusters: 160 </span></span>
-<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="do">## Number of macro-clusters: 13</span></span></code></pre></div>
+<span><span class="va">pipeline</span></span>
+<span><span class="co">#&gt; DST pipline runner</span></span>
+<span><span class="co">#&gt; DSD: Gaussian Mixture (d = 2, k = 3)</span></span>
+<span><span class="co">#&gt; + scaled</span></span>
+<span><span class="co">#&gt; DST: D-Stream </span></span>
+<span><span class="co">#&gt; Class: DST_Runner, DST</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/update.html">update</a></span><span class="op">(</span><span class="va">pipeline</span>, n <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span>
+<span><span class="va">pipeline</span><span class="op">$</span><span class="va">dst</span></span>
+<span><span class="co">#&gt; D-Stream </span></span>
+<span><span class="co">#&gt; Class: DSC_DStream, DSC_Micro, DSC_R, DSC </span></span>
+<span><span class="co">#&gt; Number of micro-clusters: 160 </span></span>
+<span><span class="co">#&gt; Number of macro-clusters: 13</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="acknowledgments">Acknowledgments<a class="anchor" aria-label="anchor" href="#acknowledgments"></a>

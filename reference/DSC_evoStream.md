@@ -156,7 +156,7 @@ get_centers(evoStream, type = "macro")
 #>          X1        X2
 #> 1 0.4351887 0.7680192
 #> 2 0.8490315 0.3876597
-#> 3 0.5355163 0.4316070
+#> 3 0.6068339 0.4316070
 
 ## macro weights
 get_weights(evoStream, type = "macro")

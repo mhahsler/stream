@@ -18,17 +18,17 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mhahsler/stream/blob/stream_2.0.7/inst/CITATION)
+[`inst/CITATION`](https://github.com/mhahsler/stream/blob/master/inst/CITATION)
 
 Hahsler M (2026). *stream: Infrastructure for Data Stream Mining*. R
-package version 2.0.7, <https://github.com/mhahsler/stream>.
+package version 2.0.8, <https://michael.hahsler.net/stream/>.
 
     @Manual{,
       title = {stream: Infrastructure for Data Stream Mining},
       author = {Michael Hahsler},
       year = {2026},
-      note = {R package version 2.0.7},
-      url = {https://github.com/mhahsler/stream},
+      note = {R package version 2.0.8},
+      url = {https://michael.hahsler.net/stream/},
     }
 
 Hahsler M, Bolaños M, Forrest J (2017). “Introduction to stream: An

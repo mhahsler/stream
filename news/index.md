@@ -1,6 +1,17 @@
 # Changelog
 
+## stream 2.0.8 (2026-12-28)
+
+- src: Register symbols
+- Scatter and PCA plots of 2-D data
+  ([`plot.DSD()`](https://michael.hahsler.net/stream/reference/plot.DSD.md),
+  [`plot.DSC()`](https://michael.hahsler.net/stream/reference/plot.DSC.md),
+  `DSC_DStream` grid plots) now use an aspect ratio of 1 by default. Use
+  `asp = NA` for the previous behavior.
+
 ## stream 2.0.7 (11/07/26)
+
+CRAN release: 2026-11-10
 
 ### Bugfix
 

@@ -23,6 +23,7 @@ plot(
   type = c("auto", "micro", "macro", "both", "none"),
   assignment = FALSE,
   transform = NULL,
+  asp = 1,
   ...
 )
 ```
@@ -88,6 +89,12 @@ plot(
 - transform:
 
   a function that maps data stream points onto a 2-D plane for plotting.
+
+- asp:
+
+  aspect ratio of the plot. The default of 1 is used for 2-D scatter
+  plots and for `method = "pca"` so distances and micro-cluster radii
+  are not distorted. Use `NA` for an unconstrained aspect ratio.
 
 - ...:
 

@@ -31,6 +31,7 @@ plot(
   grid = FALSE,
   grid_type = "used",
   assignment = FALSE,
+  asp = 1,
   ...
 )
 
@@ -154,6 +155,12 @@ DSOutlier_DStream(
 - assignment:
 
   logical; show assignment area of micro-clusters.
+
+- asp:
+
+  aspect ratio of the plot (see
+  [`plot.DSC()`](https://michael.hahsler.net/stream/reference/plot.DSC.md)).
+  Use `NA` for an unconstrained aspect ratio.
 
 - ...:
 

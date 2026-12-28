@@ -197,9 +197,11 @@ res <- animate_cluster(animation_model,
 clusters](DBSTREAM_files/figure-html/moving-animation-.gif)
 
 Near the crossing, the two generating clusters overlap and are hard to
-separate using only the observed features. See the “Clustering moving
-data” vignette for a comparison with other stream clustering algorithms
-on the same data.
+separate using only the observed features. See the article [Cluster
+Evaluation for Non-stationary Data
+Streams](https://michael.hahsler.net/stream/articles/evaluation_non-stationary.md)
+for a comparison with other stream clustering algorithms on the same
+data.
 
 ## References
 

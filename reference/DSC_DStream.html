@@ -15,7 +15,7 @@ Implements the grid-based D-Stream data stream clustering algorithm."><meta prop
 
     <a class="navbar-brand me-2" href="../index.html">stream</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.0.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,12 +25,7 @@ Implements the grid-based D-Stream data stream clustering algorithm."><meta prop
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/stream.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/DBSTREAM.html">Clustering data streams with DBSTREAM</a></li>
-    <li><a class="dropdown-item" href="../articles/DSD_MG.html">DSD_MG: A flexible Framework to Construct Non-Stationary Data Stream for Evaluation</a></li>
-    <li><a class="dropdown-item" href="../articles/evaluation_non-stationary.html">Cluster Evaluation for Non-stationary Data Streams</a></li>
-  </ul></li>
+<li class="nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -43,7 +38,7 @@ Implements the grid-based D-Stream data stream clustering algorithm."><meta prop
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>D-Stream Data Stream Clustering Algorithm</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/stream/blob/stream_2.0.7/R/DSC_DStream.R" class="external-link"><code>R/DSC_DStream.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/stream/blob/master/R/DSC_DStream.R" class="external-link"><code>R/DSC_DStream.R</code></a></small>
       <div class="d-none name"><code>DSC_DStream.Rd</code></div>
     </div>
 
@@ -79,6 +74,7 @@ Implements the grid-based D-Stream data stream clustering algorithm.</p>
 <span>  grid <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  grid_type <span class="op">=</span> <span class="st">"used"</span>,</span>
 <span>  assignment <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  asp <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -199,6 +195,10 @@ or everything together (<code>type = "all"</code>). <code>type = "auto"</code> l
 
 <dt id="arg-assignment">assignment<a class="anchor" aria-label="anchor" href="#arg-assignment"></a></dt>
 <dd><p>logical; show assignment area of micro-clusters.</p></dd>
+
+
+<dt id="arg-asp">asp<a class="anchor" aria-label="anchor" href="#arg-asp"></a></dt>
+<dd><p>aspect ratio of the plot (see <code><a href="plot.DSC.html">plot.DSC()</a></code>). Use <code>NA</code> for an unconstrained aspect ratio.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

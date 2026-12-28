@@ -17,7 +17,8 @@ plot(
   method = c("pairs", "scatter", "pca", "ts"),
   dim = NULL,
   alpha = 0.6,
-  transform = NULL
+  transform = NULL,
+  asp = 1
 )
 ```
 
@@ -65,6 +66,12 @@ plot(
 - transform:
 
   a function that maps data stream points onto a 2-D plane for plotting.
+
+- asp:
+
+  aspect ratio of the plot. The default of 1 is used for methods
+  `"scatter"` and `"pca"` so distances are not distorted. Use `NA` for
+  an unconstrained aspect ratio.
 
 ## See also
 

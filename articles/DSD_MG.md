@@ -256,7 +256,7 @@ animate_data(stream, n = 1500, horizon = 50, wait = 0,
 cluster](DSD_MG_files/figure-html/generator-animation-.gif)
 
 For interactive exploration, the following example uses the `animation`
-package and is not run during vignette builds.
+package and is not run when the article is built.
 
 ``` r
 

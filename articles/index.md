@@ -1,6 +1,14 @@
 # Articles
 
-### All vignettes
+### Introduction
+
+[Package introduction vignette
+(PDF)](https://cran.r-project.org/web/packages/stream/vignettes/stream_vignette.pdf)
+
+- [Getting started with
+  stream](https://michael.hahsler.net/stream/articles/stream.md):
+
+### Articles
 
 - [Clustering data streams with
   DBSTREAM](https://michael.hahsler.net/stream/articles/DBSTREAM.md):
@@ -9,5 +17,3 @@
   Evaluation](https://michael.hahsler.net/stream/articles/DSD_MG.md):
 - [Cluster Evaluation for Non-stationary Data
   Streams](https://michael.hahsler.net/stream/articles/evaluation_non-stationary.md):
-- [Getting started with
-  stream](https://michael.hahsler.net/stream/articles/stream.md):
