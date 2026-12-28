@@ -18,6 +18,8 @@
 #' for `"scatter"` the first two dimensions are plotted.
 #' @param alpha alpha shading used to plot the points.
 #' @param transform a function that maps data stream points onto a 2-D plane for plotting.
+#' @param asp aspect ratio of the plot. The default of 1 is used for methods `"scatter"`
+#' and `"pca"` so distances are not distorted. Use `NA` for an unconstrained aspect ratio.
 #' @param \dots further arguments are passed on to [graphics::plot.default()] or [graphics::pairs()].
 #' @author Michael Hahsler
 #' @examples
@@ -60,7 +62,8 @@ plot.DSD <- function(x,
   method = c("pairs", "scatter", "pca", "ts"),
   dim = NULL,
   alpha = .6,
-  transform = NULL) {
+  transform = NULL,
+  asp = 1) {
   method <- match.arg(method)
 
   d <- get_points(x, n, info = TRUE)
@@ -121,7 +124,7 @@ plot.DSD <- function(x,
       ## we assume Euclidean here
       p <- prcomp(d)
 
-      plot(p$x, col = col, pch = pch, ...)
+      plot(p$x, col = col, pch = pch, asp = asp, ...)
       title(sub = paste(
         "Explains ",
         round(sum(p$sdev[1:2]) / sum(p$sdev) * 100, 2),
@@ -132,9 +135,11 @@ plot.DSD <- function(x,
     scatter = {
       if (ncol(d) > 2L)
         d <- d[, 1:2, drop = FALSE]
-      if (ncol(d) == 1L)
+      if (ncol(d) == 1L) {
         d <- data.frame(pos = seq_len(nrow(d)), d)
-      plot(d, col = col, pch = pch, ...)
+        asp <- NA ### position and value are not on the same scale
+      }
+      plot(d, col = col, pch = pch, asp = asp, ...)
     },
     ts = {
       if (ncol(d) != 1L)

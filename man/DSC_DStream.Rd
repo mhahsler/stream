@@ -34,6 +34,7 @@ get_attraction(x, relative = FALSE, grid_type = "dense", dist = FALSE)
   grid = FALSE,
   grid_type = "used",
   assignment = FALSE,
+  asp = 1,
   ...
 )
 
@@ -111,6 +112,8 @@ or everything together (\code{type = "all"}). \code{type = "auto"} leaves to the
 \item{grid}{logical; show the D-Stream grid instead of circles for micro-clusters.}
 
 \item{assignment}{logical; show assignment area of micro-clusters.}
+
+\item{asp}{aspect ratio of the plot (see \code{\link[=plot.DSC]{plot.DSC()}}). Use \code{NA} for an unconstrained aspect ratio.}
 
 \item{...}{further argument are passed on.}
 

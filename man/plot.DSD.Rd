@@ -14,7 +14,8 @@
   method = c("pairs", "scatter", "pca", "ts"),
   dim = NULL,
   alpha = 0.6,
-  transform = NULL
+  transform = NULL,
+  asp = 1
 )
 }
 \arguments{
@@ -38,6 +39,9 @@ for \code{"scatter"} the first two dimensions are plotted.}
 \item{alpha}{alpha shading used to plot the points.}
 
 \item{transform}{a function that maps data stream points onto a 2-D plane for plotting.}
+
+\item{asp}{aspect ratio of the plot. The default of 1 is used for methods \code{"scatter"}
+and \code{"pca"} so distances are not distorted. Use \code{NA} for an unconstrained aspect ratio.}
 }
 \description{
 Method to plot data stream data. To plot \link{DSC} see \code{\link[=plot.DSC]{plot.DSC()}}.

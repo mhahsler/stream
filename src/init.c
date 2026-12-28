@@ -4,7 +4,8 @@
 #include <Rinternals.h>
 #include <R_ext/Rdynload.h>
 
-void R_init_markovchain(DllInfo* info) {
-    R_registerRoutines(info, NULL, NULL, NULL, NULL);
-    R_useDynamicSymbols(info, TRUE);
+void R_init_markovchain(DllInfo* dll) {
+    R_registerRoutines(dll, NULL, NULL, NULL, NULL);
+    R_useDynamicSymbols(dll, TRUE);
+    R_forceSymbols(dll, TRUE);
 }

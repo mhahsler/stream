@@ -14,3 +14,5 @@ Work
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^\.claude$
+^vignettes/articles$

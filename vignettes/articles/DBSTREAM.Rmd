@@ -4,10 +4,6 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
-vignette: >
-  %\VignetteIndexEntry{Clustering data streams with DBSTREAM}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}
@@ -49,7 +45,7 @@ The Bars and Gaussians generator contains two Gaussian clusters and two
 rectangular clusters with different densities, plus noise. Store 1500 points in
 memory so that plots and experiments can reuse exactly the same data.
 
-```{r data}
+```{r data, fig.asp=1}
 stream <- DSD_Memory(DSD_BarsAndGaussians(noise = 0.05), n = 10000)
 plot(stream, n = 1000)
 ```
@@ -85,7 +81,7 @@ lines. Wider lines represent more shared density. The macro-clusters represent
 micro clusters connected by sufficient shared density and are shown by big blue 
 crosses.
 
-```{r inspect}
+```{r inspect, fig.asp=1}
 plot(dbstream, dsd = stream, type = "both", shared_density = TRUE, n = 500)
 ```
 
@@ -139,7 +135,7 @@ rate.
 square and intersect in the middle, together with background noise. Plotting
 a stream consumes points, so we plot a short section of a separate generator.
 
-```{r moving-data}
+```{r moving-data, fig.asp=1}
 plot(DSD_Benchmark(1), n = 250, xlim = c(0, 1), ylim = c(0, 1))
 ```
 
@@ -149,7 +145,7 @@ Here we use a radius `r` of 0.05, which suits the unit square, and a `lambda`
 of 0.01 so that older points are forgotten quickly enough to follow the
 movement.
 
-```{r moving-train}
+```{r moving-train, fig.asp=1}
 set.seed(1000)
 moving_stream <- DSD_Benchmark(1)
 moving_dbstream <- DSC_DBSTREAM(r = 0.05, lambda = 0.01)
@@ -161,7 +157,7 @@ plot(moving_dbstream, dsd = moving_stream, type = "both",
 The following animation processes 5000 points in batches of 100 and shows
 DBSTREAM's micro- and macro-clusters after each batch. 
 
-```{r moving-animation, eval=knitr::is_html_output() && requireNamespace("gifski", quietly=TRUE) && requireNamespace("animation", quietly=TRUE), fig.show='animate', animation.hook='gifski', interval=0.1, aniopts='loop', dev='png', fig.width=6.4, fig.height=4.8, dpi=100, fig.retina=1, fig.alt='DBSTREAM following two moving clusters'}
+```{r moving-animation, eval=knitr::is_html_output() && requireNamespace("gifski", quietly=TRUE) && requireNamespace("animation", quietly=TRUE), fig.show='animate', animation.hook='gifski', interval=0.1, aniopts='loop', dev='png', fig.width=6.4, fig.asp=1, dpi=100, fig.retina=1, fig.alt='DBSTREAM following two moving clusters'}
 set.seed(1000)
 animation_stream <- DSD_Benchmark(1)
 animation_model <- DSC_DBSTREAM(r = 0.05, lambda = 0.01)
@@ -176,7 +172,8 @@ res <- animate_cluster(animation_model,
 ```
 
 Near the crossing, the two generating clusters overlap and are hard to separate
-using only the observed features. See the "Clustering moving data" vignette for
+using only the observed features. See the article
+[Cluster Evaluation for Non-stationary Data Streams](evaluation_non-stationary.html) for
 a comparison with other stream clustering algorithms on the same data.
 
 ## References

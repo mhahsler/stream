@@ -4,15 +4,11 @@ author: "Michael Hahsler"
 output:
   rmarkdown::html_vignette:
     toc: true
-vignette: >
-  %\VignetteIndexEntry{Cluster Evaluation for Non-stationary Data Streams}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
-  fig.width = 7, fig.height = 5)
+  fig.width = 5, fig.height = 4)
 library(stream)
 set.seed(1000)
 ```
@@ -40,7 +36,7 @@ Plot four short sections of the stream, skipping 1400 points between plots.
 Fixed axis limits make the movement visible. Both `plot()` and `get_points()`
 advance the stream.
 
-```{r snapshots, fig.height=7}
+```{r snapshots, fig.width =5, fig.height=6}
 old_par <- par(mfrow = c(2, 2))
 for (i in seq_len(4)) {
   plot(stream, n = 250, xlim = c(0, 1), ylim = c(0, 1),
@@ -150,14 +146,14 @@ points, so it is `NA` or meaningless for some models.
 Collect the adjusted Rand index of all models and plot it against the position
 in the stream.
 
-```{r score-trajectories}
+```{r score-trajectories, fig.height = 4, fig.width = 7}
 position <- evaluation[[1]][, "points"]
 scores <- sapply(evaluation, function(x) x[, "cRand"])
 
 matplot(position, scores, type = "l", lwd = 1,
   xlab = "Points processed", ylab = "Adjusted Rand index")
-legend("bottomleft", legend = names(algorithms),
-  col = seq_along(algorithms), lty = seq_along(algorithms), cex = 0.8)
+legend("bottomright", legend = names(algorithms),
+  col = seq_along(algorithms), lty = seq_along(algorithms), cex = 0.7)
 ```
 
 The trajectories show that all clustering algorithms do better when the two 
@@ -174,8 +170,13 @@ like D-Stream and DBSTREAM.
 To summarize a whole run, look at the distribution of the scores, or at their
 mean.
 
-```{r score-distributions}
-boxplot(scores, las = 2, cex.axis = 0.8, ylab = "Adjusted Rand index")
+```{r score-distributions, fig.height = 3}
+# make the left margin wide enough for the model names
+old_par <- par(mar = c(4, 1, 1, 1) + 0.1)
+left <- max(strwidth(colnames(scores), units = "inches", cex = 0.8)) / par("csi")
+par(mar = c(4, left + 1, 1, 1) + 0.1)
+boxplot(scores, las = 2, cex.axis = 0.8, xlab = "Adjusted Rand index", horizontal = TRUE)
+par(old_par)
 colMeans(scores)
 ```
 
@@ -204,7 +205,7 @@ Both D-Stream and DBSTREAM have a `lambda` parameter. Here,
 we evaluate DBSTREAM with several `lambda` values on the same data. A value of
 0 means that old points are never forgotten.
 
-```{r lambda}
+```{r lambda, fig.height = 4, fig.width = 7}
 lambdas <- c(0, 0.001, 0.01, 0.1)
 lambda_eval <- lapply(lambdas, function(l) {
   reset_stream(stream)
@@ -218,7 +219,7 @@ colnames(lambda_scores) <- paste("lambda =", lambdas)
 matplot(position, lambda_scores, type = "l", lwd = 1,
   xlab = "Points processed", ylab = "Adjusted Rand index")
 legend("bottomleft", legend = colnames(lambda_scores),
-  col = seq_along(lambdas), lty = seq_along(lambdas), cex = 0.8)
+  col = seq_along(lambdas), lty = seq_along(lambdas), cex = 0.7)
 colMeans(lambda_scores, na.rm = TRUE)
 ```
 
@@ -237,7 +238,7 @@ frames per second. It is embedded directly in the HTML, so the document can be
 shared without separate image files. I set `wait` to 0 in the animation since it 
 is rendered in the notebook. Use a suitable value for interactive use.
 
-```{r moving-animation, eval=knitr::is_html_output() && requireNamespace("gifski", quietly=TRUE) && requireNamespace("animation", quietly=TRUE), fig.show='animate', animation.hook='gifski', interval=0.1, aniopts='loop', dev='png', fig.width=6.4, fig.height=6.8, dpi=100, fig.retina=1, fig.alt='DBSTREAM following two moving clusters'}
+```{r moving-animation, eval=knitr::is_html_output() && requireNamespace("gifski", quietly=TRUE) && requireNamespace("animation", quietly=TRUE), fig.show='animate', animation.hook='gifski', interval=0.1, aniopts='loop', dev='png', fig.width=4.7, fig.height=7, dpi=100, fig.retina=1, fig.alt='DBSTREAM following two moving clusters'}
 set.seed(1000)
 animation_stream <- DSD_Benchmark(1)
 animation_model <- DSC_DBSTREAM(r = 0.05, lambda = 0.01)

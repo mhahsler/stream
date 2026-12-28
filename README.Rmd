@@ -45,13 +45,15 @@ pkg_install(pkg)
 
 ## Usage
 
-```{r echo=FALSE}
+```{r setup, echo=FALSE}
 options(digits = 3)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+  fig.width = 5, fig.height = 4)
 ```
 
 Load the package and a random data stream with 3 Gaussian clusters and 10\% noise and scale the data to z-scores.
 
-```{r stream}
+```{r stream, fig.asp=1}
 library("stream")
 set.seed(2000)
 
@@ -63,7 +65,7 @@ plot(stream)
 
 Cluster a stream of 1000 points using D-Stream which estimates point density in grid cells.
 
-```{r Dstream}
+```{r Dstream, fig.asp=1}
 dsc <- DSC_DStream(gridsize = .1)
 update(dsc, stream, 1000)
 plot(dsc, stream, grid = TRUE)
@@ -76,7 +78,7 @@ evaluate_static(dsc, stream, n = 100)
 
 Outlier detection using DBSTREAM which uses micro-clusters with a given radius.
 
-```{r DSOutlier_DBSTREAM}
+```{r DSOutlier_DBSTREAM, fig.asp=1}
 dso <- DSOutlier_DBSTREAM(r = .1)
 update(dso, stream, 1000)
 plot(dso, stream)

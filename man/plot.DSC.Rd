@@ -19,6 +19,7 @@
   type = c("auto", "micro", "macro", "both", "none"),
   assignment = FALSE,
   transform = NULL,
+  asp = 1,
   ...
 )
 }
@@ -53,6 +54,10 @@ for \code{"scatter"} the first two dimensions are plotted.}
 \item{assignment}{logical; show assignment area of micro-clusters.}
 
 \item{transform}{a function that maps data stream points onto a 2-D plane for plotting.}
+
+\item{asp}{aspect ratio of the plot. The default of 1 is used for 2-D scatter plots
+and for \code{method = "pca"} so distances and micro-cluster radii are not distorted.
+Use \code{NA} for an unconstrained aspect ratio.}
 
 \item{\dots}{further arguments are passed on to \code{\link[graphics:plot.default]{graphics::plot.default()}} or \code{\link[graphics:pairs]{graphics::pairs()}}.
 \pkg{graphics}.}

@@ -611,6 +611,7 @@ microToMacro.DSC_DStream <- function(x, micro = NULL, ...) {
 #'   or everything together (`type = "all"`). `type = "auto"` leaves to the class of DSC to decide.
 #' @param assignment logical; show assignment area of micro-clusters.
 #' @param grid logical; show the D-Stream grid instead of circles for micro-clusters.
+#' @param asp aspect ratio of the plot (see [plot.DSC()]). Use `NA` for an unconstrained aspect ratio.
 #' @param ... further argument are passed on.
 #' @export
 plot.DSC_DStream <- function(x,
@@ -620,6 +621,7 @@ plot.DSC_DStream <- function(x,
   grid = FALSE,
   grid_type = "used",
   assignment = FALSE,
+  asp = 1,
   ...) {
   ### find type
   dim <- list(...)$dim
@@ -645,6 +647,7 @@ plot.DSC_DStream <- function(x,
       dsd = dsd,
       n = n,
       type = type,
+      asp = asp,
       ...
     ))
 
@@ -684,7 +687,8 @@ plot.DSC_DStream <- function(x,
     axes = TRUE,
     xlab = varnames[1],
     ylab = varnames[2],
-    main = main
+    main = main,
+    asp = asp
   )
 
   if (!is.null(dsd)) {

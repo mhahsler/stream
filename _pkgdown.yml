@@ -3,6 +3,14 @@ template:
   bootstrap: 5
   math-rendering: mathjax
 
+articles:
+- title: Introduction
+  desc: >
+    [Package introduction vignette (PDF)](https://cran.r-project.org/web/packages/stream/vignettes/stream_vignette.pdf)
+  contents: [stream]
+- title: Articles
+  contents: [articles/DBSTREAM, articles/DSD_MG, articles/evaluation_non-stationary]
+
 reference:
   - title: Package overview
     contents:

@@ -23,6 +23,9 @@
 #' (`type = "macro"`), both micro and macro clusters (`type = "both"`).
 #' @param assignment logical; show assignment area of micro-clusters.
 #' @param transform a function that maps data stream points onto a 2-D plane for plotting.
+#' @param asp aspect ratio of the plot. The default of 1 is used for 2-D scatter plots
+#' and for `method = "pca"` so distances and micro-cluster radii are not distorted.
+#' Use `NA` for an unconstrained aspect ratio.
 #' @param \dots further arguments are passed on to [graphics::plot.default()] or [graphics::pairs()].
 #' \pkg{graphics}.
 #' @author Michael Hahsler
@@ -74,6 +77,7 @@ plot.DSC <- function(x,
   type = c("auto", "micro", "macro", "both", "none"),
   assignment = FALSE,
   transform = NULL,
+  asp = 1,
   ### assignment is not implemented
   ...) {
   method <- match.arg(method)
@@ -210,6 +214,7 @@ plot.DSC <- function(x,
       cex = cex_clusters,
       pch = mpch,
       lwd = lwd,
+      asp = asp,
       ...
     )
   } else if (ncol(centers) == 1L) {
@@ -234,6 +239,7 @@ plot.DSC <- function(x,
       cex = cex_clusters,
       pch = mpch,
       lwd = lwd,
+      asp = asp,
       ...
     )
   }

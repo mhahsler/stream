@@ -12,7 +12,7 @@ vignette: >
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
-  fig.width = 6, fig.height = 5)
+  fig.width = 5, fig.height = 4)
 library(stream)
 set.seed(1234)
 ```
@@ -74,7 +74,7 @@ cluster that generated the point, and is `NA` for noise. Use `info = FALSE` to
 get only the features. Plot a sample of the stream to see its structure; the
 true classes are used for colors and symbols, and noise is gray.
 
-```{r plot-stream}
+```{r plot-stream, fig.asp=1}
 plot(stream, n = 500)
 ```
 
@@ -178,7 +178,7 @@ Inspect the number of clusters and their centers, then plot the micro-clusters
 has built-in reclustering, and `type = "both"` also shows its macro-clusters
 as blue crosses.
 
-```{r inspect-clustering}
+```{r inspect-clustering, fig.asp=1}
 nclusters(dstream, type = "micro")
 nclusters(dstream, type = "macro")
 head(get_centers(dstream, type = "micro"), 3)
@@ -192,7 +192,7 @@ trouble separating overlapping clusters. Micro-clusters from any algorithm can
 be reclustered with any macro-clustering algorithm using `recluster()`. Here we use weighted k-means with `k = 3`, where the weights are
 the numbers of points represented by the micro-clusters.
 
-```{r recluster}
+```{r recluster, fig.asp=1}
 kmeans_macro <- DSC_Kmeans(k = 3, weighted = TRUE)
 recluster(kmeans_macro, dstream)
 plot(kmeans_macro, stream, type = "both")
@@ -248,7 +248,7 @@ stream
 To see the movement, we plot four sections of 250 points and skip 1400 points
 between them. The arrows indicate the direction of travel.
 
-```{r snapshots, fig.height=7}
+```{r snapshots, fig.width = 6, fig.height = 7}
 old_par <- par(mfrow = c(2, 2))
 for (i in seq_len(4)) {
   plot(stream, n = 250, xlim = c(0, 1), ylim = c(0, 1),
@@ -285,7 +285,7 @@ head(ev)
 The first row is computed before the model has seen any points, so it is not
 meaningful. Plot the micro-cluster purity over the stream.
 
-```{r plot-evaluation}
+```{r plot-evaluation, fig.height = 3}
 plot(ev[, "points"], ev[, "purity"], type = "l",
   xlab = "Points processed", ylab = "Average purity")
 ```
