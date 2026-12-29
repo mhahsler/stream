@@ -80,7 +80,7 @@ plot(stream, n = 500)
 
 Other generators include `DSD_BarsAndGaussians()`, `DSD_mlbenchData()` for
 the data sets in package `mlbench`, `DSD_MG()` for custom moving generators
-(see [The DSD Moving Generator](DSD_MG.html)), and `DSD_Benchmark()` which we
+(see [The DSD Moving Generator](https://michael.hahsler.net/stream/articles/DSD_MG.html)), and `DSD_Benchmark()` which we
 use below. Use `plot(stream, method = "pc")` to project data with more than
 two dimensions onto its first two principal components.
 
@@ -263,7 +263,7 @@ par(old_par)
 A model for such a stream needs to fade out old points. Both D-Stream and
 DBSTREAM have a decay parameter `lambda` for this. Larger values forget faster.
 `animate_data()` and `animate_cluster()` create animations of a stream and a
-clustering as it develops (see [Evaluating Non-stationary Clusters](evaluation_non-stationary.html)).
+clustering as it develops (see [Evaluating Non-stationary Clusters](https://michael.hahsler.net/stream/articles/evaluation_non-stationary.html)).
 
 ### Evaluate over time with prequential evaluation
 
@@ -292,17 +292,17 @@ plot(ev[, "points"], ev[, "purity"], type = "l",
 
 Purity is lowest around the middle of the stream, where the two true clusters
 overlap, and is higher again once they separate. The vignette
-[Evaluating Non-stationary Clusters](evaluation_non-stationary.html) compares several
+[Evaluating Non-stationary Clusters](https://michael.hahsler.net/stream/articles/evaluation_non-stationary.html) compares several
 algorithms on this stream, uses the adjusted Rand index, and shows how to
 tune the forgetting rate.
 
 ## Further reading
 
-* [Clustering data streams with DBSTREAM](DBSTREAM.html) explains micro-clusters
+* [Clustering data streams with DBSTREAM](https://michael.hahsler.net/stream/articles/DBSTREAM.html) explains micro-clusters
   and shared-density reclustering.
-* [Evaluating Non-stationary Clusters](evaluation_non-stationary.html) compares clustering
+* [Evaluating Non-stationary Clusters](https://michael.hahsler.net/stream/articles/evaluation_non-stationary.html) compares clustering
   methods on an evolving stream using prequential evaluation.
-* [The DSD Moving Generator](DSD_MG.html) shows how to construct custom evolving
+* [The DSD Moving Generator](https://michael.hahsler.net/stream/articles/DSD_MG.html) shows how to construct custom evolving
   streams.
 * The [function reference](https://michael.hahsler.net/stream/reference/index.html).
 
