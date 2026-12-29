@@ -34,8 +34,6 @@ R21HG005912. Hahsler et al (2017)
 
 Useful links:
 
-- <https://github.com/mhahsler/stream>
-
 - <https://michael.hahsler.net/stream/>
 
 - Report bugs at <https://github.com/mhahsler/stream/issues>

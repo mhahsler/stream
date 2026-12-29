@@ -145,10 +145,10 @@ classes are used for colors and symbols, and noise is gray.</p>
 <p>Other generators include <code><a href="../reference/DSD_BarsAndGaussians.html">DSD_BarsAndGaussians()</a></code>,
 <code><a href="../reference/DSD_mlbenchData.html">DSD_mlbenchData()</a></code> for the data sets in package
 <code>mlbench</code>, <code><a href="../reference/DSD_MG.html">DSD_MG()</a></code> for custom moving generators
-(see <a href="DSD_MG.html">The DSD Moving Generator</a>), and
-<code><a href="../reference/DSD_Benchmark.html">DSD_Benchmark()</a></code> which we use below. Use
-<code>plot(stream, method = "pc")</code> to project data with more than
-two dimensions onto its first two principal components.</p>
+(see <a href="https://michael.hahsler.net/stream/articles/DSD_MG.html">The DSD
+Moving Generator</a>), and <code><a href="../reference/DSD_Benchmark.html">DSD_Benchmark()</a></code> which we use
+below. Use <code>plot(stream, method = "pc")</code> to project data with
+more than two dimensions onto its first two principal components.</p>
 </div>
 <div class="section level3">
 <h3 id="replay-stored-data">Replay stored data<a class="anchor" aria-label="anchor" href="#replay-stored-data"></a>
@@ -402,8 +402,8 @@ travel.</p>
 and DBSTREAM have a decay parameter <code>lambda</code> for this. Larger
 values forget faster. <code><a href="../reference/animate_data.html">animate_data()</a></code> and
 <code><a href="../reference/animate_cluster.html">animate_cluster()</a></code> create animations of a stream and a
-clustering as it develops (see <a href="evaluation_non-stationary.html">Evaluating Non-stationary
-Clusters</a>).</p>
+clustering as it develops (see <a href="https://michael.hahsler.net/stream/articles/evaluation_non-stationary.html">Evaluating
+Non-stationary Clusters</a>).</p>
 <div class="section level3">
 <h3 id="evaluate-over-time-with-prequential-evaluation">Evaluate over time with prequential evaluation<a class="anchor" aria-label="anchor" href="#evaluate-over-time-with-prequential-evaluation"></a>
 </h3>
@@ -436,9 +436,10 @@ is not meaningful. Plot the micro-cluster purity over the stream.</p>
 <p><img src="stream_files/figure-html/plot-evaluation-1.png" class="r-plt" alt="" width="480"></p>
 <p>Purity is lowest around the middle of the stream, where the two true
 clusters overlap, and is higher again once they separate. The vignette
-<a href="evaluation_non-stationary.html">Evaluating Non-stationary
-Clusters</a> compares several algorithms on this stream, uses the
-adjusted Rand index, and shows how to tune the forgetting rate.</p>
+<a href="https://michael.hahsler.net/stream/articles/evaluation_non-stationary.html">Evaluating
+Non-stationary Clusters</a> compares several algorithms on this stream,
+uses the adjusted Rand index, and shows how to tune the forgetting
+rate.</p>
 </div>
 </div>
 <div class="section level2">
@@ -446,15 +447,17 @@ adjusted Rand index, and shows how to tune the forgetting rate.</p>
 </h2>
 <ul>
 <li>
-<a href="DBSTREAM.html">Clustering data streams with DBSTREAM</a>
-explains micro-clusters and shared-density reclustering.</li>
+<a href="https://michael.hahsler.net/stream/articles/DBSTREAM.html">Clustering
+data streams with DBSTREAM</a> explains micro-clusters and
+shared-density reclustering.</li>
 <li>
-<a href="evaluation_non-stationary.html">Evaluating Non-stationary
-Clusters</a> compares clustering methods on an evolving stream using
-prequential evaluation.</li>
+<a href="https://michael.hahsler.net/stream/articles/evaluation_non-stationary.html">Evaluating
+Non-stationary Clusters</a> compares clustering methods on an evolving
+stream using prequential evaluation.</li>
 <li>
-<a href="DSD_MG.html">The DSD Moving Generator</a> shows how to
-construct custom evolving streams.</li>
+<a href="https://michael.hahsler.net/stream/articles/DSD_MG.html">The DSD
+Moving Generator</a> shows how to construct custom evolving
+streams.</li>
 <li>The <a href="https://michael.hahsler.net/stream/reference/index.html">function
 reference</a>.</li>
 </ul>
