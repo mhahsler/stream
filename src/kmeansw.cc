@@ -252,6 +252,12 @@ Rcpp::List kmnsw (Rcpp::NumericMatrix a_R,
   {
     if ( whc[l-1] < epsilon ) //MODIF
     {
+      delete [] d;
+      delete [] ic2;
+      delete [] itran;
+      delete [] live;
+      delete [] ncp;
+      delete [] whc;
       ret["ifault"] = *ifault;
       return ret;
     }
