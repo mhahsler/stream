@@ -147,7 +147,7 @@ public:
     }
 
     // Retrieve coreset
-    CluE::ProxySolution<CluE::Point>* sol = bico->compute();
+    std::unique_ptr<CluE::ProxySolution<CluE::Point>> sol(bico->compute());
 
     // Output coreset points
     Rcpp::NumericMatrix micro(sol->proxysets[0].size(), data.ncol());
