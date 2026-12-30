@@ -142,6 +142,7 @@ MASTER::~MASTER()
         delete[] points[i]->second;
         delete points[i];
     }
+    delete[] points;
     for (int i = 0; i < k; i++)
     {
         delete[] centers[i];
