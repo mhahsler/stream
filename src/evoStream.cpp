@@ -1,15 +1,11 @@
 #include <Rcpp.h>
 #include <limits>
 #include <ctime>
-#include <random>
 #include <algorithm>
 
 #define VERBOSE 0
 
 using namespace Rcpp;
-
-// Unused: C++11 now uses std::shuffle - MFH
-// inline int randWrapper(const int n) { return floor(unif_rand()*n); }
 
 
 class MC {
@@ -432,15 +428,18 @@ public:
 #endif
     this->initTime = this->t;
 
+    RNGScope rngScope;
+    int n = this->micro.size();
+
     // for entire population
     for(unsigned int i=0; i<this->populationSize; i++){
       //init
       macro.push_back(Rcpp::NumericMatrix(this->k, this->ndimensions()));
 
       // choose k centers
-      Rcpp::IntegerVector x = randomShuffle(Rcpp::seq(0, this->micro.size()-1)); // Todo: this is potentially large, depending on when called
+      Rcpp::IntegerVector x = Rcpp::sample(n, std::min<int>(n, this->k)) - 1;
       for(unsigned int j=0; j<this->k; j++){
-        int l = j % this->micro.size();
+        int l = j % n;
         macro[i](j,_) = this->micro[x[l]].getCentroid();
       }
     }
@@ -696,24 +695,6 @@ public:
       distances(i) = mc.distance(cluster[i]);
     }
     return(distances);
-  }
-
-
-  // http://gallery.rcpp.org/articles/stl-random-shuffle/
-  Rcpp::IntegerVector randomShuffle(Rcpp::IntegerVector a) {
-    // clone a into b to leave a alone
-    Rcpp::IntegerVector b = Rcpp::clone(a);
-
-    // declare return value before rngscope http://gallery.rcpp.org/articles/random-number-generation/
-    RNGScope scope;
-
-    // C11 random_shuffle is now shuffle - MFH
-    //std::random_shuffle(b.begin(), b.end(), randWrapper);
-    std::random_device rd;
-    std::mt19937 g(rd());
-    std::shuffle(b.begin(), b.end(), rd);
-
-    return(b);
   }
 
 
