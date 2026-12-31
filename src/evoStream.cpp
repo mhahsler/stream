@@ -1,6 +1,7 @@
 #include <Rcpp.h>
 #include <limits>
 #include <ctime>
+#include <algorithm>
 
 #define VERBOSE 0
 
@@ -427,15 +428,18 @@ public:
 #endif
     this->initTime = this->t;
 
+    RNGScope rngScope;
+    int n = this->micro.size();
+
     // for entire population
     for(unsigned int i=0; i<this->populationSize; i++){
       //init
       macro.push_back(Rcpp::NumericMatrix(this->k, this->ndimensions()));
 
       // choose k centers
-      Rcpp::IntegerVector x = randomShuffle(Rcpp::seq(0, this->micro.size()-1)); // Todo: this is potentially large, depending on when called
+      Rcpp::IntegerVector x = Rcpp::sample(n, std::min<int>(n, this->k)) - 1;
       for(unsigned int j=0; j<this->k; j++){
-        int l = j % this->micro.size();
+        int l = j % n;
         macro[i](j,_) = this->micro[x[l]].getCentroid();
       }
     }
@@ -691,18 +695,6 @@ public:
       distances(i) = mc.distance(cluster[i]);
     }
     return(distances);
-  }
-
-
-  Rcpp::IntegerVector randomShuffle(Rcpp::IntegerVector a) {
-    Rcpp::IntegerVector b;
-
-    // declare return value before rngscope http://gallery.rcpp.org/articles/random-number-generation/
-    RNGScope scope;
-
-    b = Rcpp::sample(a, a.size());
-
-    return(b);
   }
 
 
