@@ -34,7 +34,7 @@ Imports:
     methods,
     mlbench,
     proxy (>= 0.4-7),
-    Rcpp (>= 0.11.4),
+    Rcpp (>= 0.12.9),
     rpart,
     stats,
     utils

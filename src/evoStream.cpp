@@ -1,15 +1,10 @@
 #include <Rcpp.h>
 #include <limits>
 #include <ctime>
-#include <random>
-#include <algorithm>
 
 #define VERBOSE 0
 
 using namespace Rcpp;
-
-// Unused: C++11 now uses std::shuffle - MFH
-// inline int randWrapper(const int n) { return floor(unif_rand()*n); }
 
 
 class MC {
@@ -699,19 +694,13 @@ public:
   }
 
 
-  // http://gallery.rcpp.org/articles/stl-random-shuffle/
   Rcpp::IntegerVector randomShuffle(Rcpp::IntegerVector a) {
-    // clone a into b to leave a alone
-    Rcpp::IntegerVector b = Rcpp::clone(a);
+    Rcpp::IntegerVector b;
 
     // declare return value before rngscope http://gallery.rcpp.org/articles/random-number-generation/
     RNGScope scope;
 
-    // C11 random_shuffle is now shuffle - MFH
-    //std::random_shuffle(b.begin(), b.end(), randWrapper);
-    std::random_device rd;
-    std::mt19937 g(rd());
-    std::shuffle(b.begin(), b.end(), rd);
+    b = Rcpp::sample(a, a.size());
 
     return(b);
   }
