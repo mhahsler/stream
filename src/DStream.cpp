@@ -174,6 +174,10 @@ public:
   // FIXME: Rcpp does currently not support default values for methods!
   //void update(Rcpp::NumericMatrix& data, bool debug=FALSE) {
   void update(Rcpp::NumericMatrix& data, bool debug) {
+    if (t > 0 && d != data.ncol()) {
+      Rcpp::stop("Dimensions of new data do not match the current DStream clustering.");
+    }
+
     int n = data.nrow();
     std::map<std::vector<double>, MC>::iterator it;
 
@@ -224,8 +228,6 @@ public:
 
       // process new data point
       Rcpp::NumericVector p = data(ii, Rcpp::_);
-
-      //FIXME: check d (also in DBSTREAM)
 
       // find grid cell and insert point
       Rcpp::NumericVector grid = floor(p/gridsize);
